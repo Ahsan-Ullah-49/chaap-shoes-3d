@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en" data-ink="d">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CHAAP: shoes known by the print they leave</title>
+<meta name="description" content="Four pairs of shoes, each cut for one ground: sand, clay, snow and wet cement. Walk them, turn them over, pick your print.">
+<meta name="theme-color" content="#dcae78">
+<meta property="og:title" content="CHAAP">
+<meta property="og:description" content="Shoes known by the print they leave.">
+<meta property="og:image" content="/share.jpg">
+<link rel="icon" href="/icon.png">
+<script type="module" src="/src/main.ts"></script>
+<style>#sig{position:fixed;z-index:99;inset:0;display:grid;place-items:center;background:#0d1019;color:#f1ebe2;animation:sig-end 0s 15s forwards}.sig-on #sig{animation:none}@keyframes sig-end{to{visibility:hidden}}#sig svg{width:clamp(9rem,20vw,19rem);overflow:visible}.sig-a{fill:#f1ebe2;fill-opacity:0;stroke:#f1ebe2;stroke-width:.9;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1}.sig-l{fill:#ff6b2c;clip-path:inset(0 100% 0 0)}#sig b{position:absolute;right:max(1.2rem,3.5vw);bottom:.1em;font:900 clamp(5rem,15vw,15rem)/1 'Anybody Variable','Arial Black',sans-serif;font-variation-settings:"wdth" 150;letter-spacing:-.04em;font-variant-numeric:tabular-nums}#sig span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.sig-on{overflow:hidden}.sig-veil{position:fixed;z-index:100;inset:0;overflow:clip;pointer-events:none}.sig-veil i{position:absolute;top:0;left:-12vw;width:124vw;height:150vh;border-radius:50%/20vh;transform:translateY(106vh);will-change:transform}@media (prefers-reduced-motion:reduce){#sig{display:none!important}}</style>
+<noscript><style>#sig{display:none!important}</style></noscript>
+</head>
+<body>
+<a class="skip" href="#pick" data-go="6.5">Skip to the shoes</a>
+<div id="sig" role="status"><span>The site is loading</span><svg viewBox="0 0 100 100" aria-hidden="true"><path class="sig-a" pathLength="1" d="M49 13C56 14 61 18 63.500 25L78 70C80 76.500 83.500 80 90 80.500 84.500 88.500 71 89 66.500 76L46.500 21C45.500 17.500 46.500 14.500 49 13Z M47.500 27C44.500 47 37.500 65 27 77 20.500 84.500 11.500 86.500 9 80.500 7 75 12 70.500 16.500 73.500 15.500 78 20 77.500 23.500 73 33 61 40 44 43 25Z"/><path class="sig-l" d="M30.500 62C40 50.500 55 58.500 66 48.500 66.500 62.500 48 71 30.500 62Z"/></svg><b aria-hidden="true">00</b></div>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div id="notes" aria-hidden="true"></div>
+
+<header>
+  <a class="logo" href="#top" data-go="0"><i></i>CHAAP</a>
+  <nav aria-label="Main">
+    <a href="#thal" data-go="1.5">Grounds</a>
+    <a href="#pick" data-go="6.5">Shoes</a>
+    <button id="sound" type="button" aria-pressed="false">Sound <span>off</span></button>
+    <a class="bag" href="#box" data-go="7.93" aria-label="Your box, empty">Box <b id="bag">0</b></a>
+  </nav>
+</header>
+
+<main id="top">
+  <section data-sec style="--h:130"><div class="pin">
+    <h1 class="sr">CHAAP</h1>
+    <div class="t hero" data-at="0,0.42">
+      <p class="lead">Shoes known by the print they leave.</p>
+      <a class="act btn" href="#pick" data-go="6.5">Pick your pair</a>
+    </div>
+    <div class="t hint" data-at="0,0.2"><p>Scroll to walk</p></div>
+  </div></section>
+
+  <section id="thal" data-sec style="--h:230"><div class="pin">
+    <div class="t left" data-at="1.0,1.86">
+      <h2 class="big"><span>Thal</span></h2>
+      <div class="act tag"><p class="lead">For dry sand.</p><p>Wide lugs with open gaps between them. Sand goes in with the step and falls out with the lift.</p><div class="buy"><b class="cost" data-k="0"></b><a class="btn" href="#pick" data-buy="0">Choose this pair</a></div></div>
+    </div>
+  </div></section>
+
+  <section id="potohar" data-sec style="--h:180"><div class="pin">
+    <div class="t right" data-at="2.1,2.84">
+      <h2 class="big"><span>Potohar</span></h2>
+      <div class="act tag"><p class="lead">For red clay.</p><p>Thin ribs under light canvas. The mud wipes off. The print dries where you left it.</p><div class="buy"><b class="cost" data-k="1"></b><a class="btn" href="#pick" data-buy="1">Choose this pair</a></div></div>
+    </div>
+  </div></section>
+
+  <section id="skardu" data-sec style="--h:180"><div class="pin">
+    <div class="t left" data-at="3.1,3.86">
+      <h2 class="big"><span>Skardu</span></h2>
+      <div class="act tag"><p class="lead">For packed snow.</p><p>Chevrons down the middle, bars along the edge. They bite before you slide.</p><div class="buy"><b class="cost" data-k="2"></b><a class="btn" href="#pick" data-buy="2">Choose this pair</a></div></div>
+    </div>
+  </div></section>
+
+  <section id="sole" data-sec style="--h:170"><div class="pin">
+    <div class="t left" data-at="4.16,4.86">
+      <h2 class="big"><span>Turn it<br>over</span></h2>
+      <div class="act tag"><p>The sole is the part you never see and the only part the ground remembers. Drag the boot to look around it.</p></div>
+    </div>
+  </div></section>
+
+  <section id="lahore" data-sec style="--h:170"><div class="pin">
+    <div class="t right" data-at="5.1,5.72">
+      <h2 class="big"><span>Lahore</span></h2>
+      <div class="act tag"><p class="lead">For the city, still wet.</p><p>A flat cupsole with one clean border. Mind the cement.</p><div class="buy"><b class="cost" data-k="3"></b><a class="btn" href="#pick" data-buy="3">Choose this pair</a></div></div>
+    </div>
+  </div></section>
+
+  <section id="pick" data-sec style="--h:260"><div class="pin">
+    <h2 class="sr">Pick your pair</h2>
+    <div class="t top" data-at="6.12,6.97"><p class="lead">Which ground do you walk on?</p></div>
+    <div id="strips"></div>
+    <div id="panel" hidden>
+      <h3 id="p-name" tabindex="-1"></h3>
+      <p class="cost"></p>
+      <p id="p-line"></p>
+      <fieldset><legend>Colour: <span id="p-tone"></span></legend><div id="tones"></div></fieldset>
+      <fieldset><legend>Size, EU <span id="p-fit"></span></legend><div id="sizes"></div></fieldset>
+      <p class="err" id="p-err" role="alert"></p>
+      <div class="row"><button class="btn" id="p-add" type="button">Put them in the box</button><button class="txt" id="p-close" type="button">Back</button></div>
+    </div>
+  </div></section>
+
+  <section id="box" data-sec style="--h:420"><div class="pin">
+    <div class="t left packing" data-at="7.09,7.7">
+      <h2 class="big"><span>Boxed.</span></h2>
+      <div class="act tag"><p class="lead" id="sum"></p><p>Your own pair stamps the lid, so you know the box before you open it.</p></div>
+    </div>
+    <div class="t boxform" data-at="7.8,8.05">
+      <div class="sheet">
+        <h2 class="mid">Stamped with your own sole.</h2>
+        <form id="order" novalidate>
+          <div class="three">
+            <label>Pair<select id="f-shoe"></select></label>
+            <label>Colour<select id="f-tone"></select></label>
+            <label>Size<select id="f-size" aria-describedby="f-size-e"><option value="">Choose</option></select><em id="f-size-e" role="alert"></em></label>
+          </div>
+          <label>Name<input id="f-name" autocomplete="name" aria-describedby="f-name-e"><em id="f-name-e" role="alert"></em></label>
+          <div class="two">
+            <label>Phone<input id="f-phone" type="tel" inputmode="tel" autocomplete="tel" aria-describedby="f-phone-e"><em id="f-phone-e" role="alert"></em></label>
+            <label>City<input id="f-city" autocomplete="address-level2" aria-describedby="f-city-e"><em id="f-city-e" role="alert"></em></label>
+          </div>
+          <button class="btn" id="f-go" type="submit">Close the box</button>
+          <p class="small">Concept store. Nothing you type is sent or saved. <a href="/privacy.html">Privacy</a> and <a href="/credits.html">credits</a>.</p>
+        </form>
+        <div id="f-out" tabindex="-1" hidden><p class="lead" id="f-done"></p><p>This is a concept store, so no order was placed and nothing was sent.</p><button class="btn" id="again" type="button">Start again</button></div>
+      </div>
+    </div>
+  </div></section>
+
+  <section id="end" data-sec style="--h:260"><div class="pin">
+    <div class="t end" data-at="8.24,9">
+      <h2 class="big"><span>Walk on.</span></h2>
+      <div class="act tag"><p class="lead">Four pairs, four grounds. Send one out.</p><div id="walkers" role="group" aria-label="Which pair walks"></div><div class="buy"><b class="cost"></b><a class="btn" href="#pick" data-buy="now"><span id="w-buy">Choose Thal</span></a></div>
+        <p class="sign">A hobby project: what a plain shop website can become with 3D and motion.<br>All rights reserved by Ahsan Ullah.</p></div>
+    </div>
+  </div></section>
+</main>
+</body>
+</html>
